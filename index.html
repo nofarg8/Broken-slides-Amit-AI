@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>המצגת השבורה - פולאריס, שיעור 6</title>
+<title>המצגת של נגה - מה השתבש?</title>
 <style>
 /* ===== צבעים: להחלפה לעיצוב הקורס ===== */
 :root{
@@ -34,7 +34,7 @@
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--text);font-family:Arial,"Segoe UI",sans-serif;font-size:14px;line-height:1.45;text-align:right;overflow:hidden}
 button{font-family:inherit;font-size:inherit;color:inherit;text-align:right;cursor:pointer}
-h3{margin:0 0 6px;font-size:14px}
+h3{margin:0 0 6px;font-size:15px}
 p{margin:0 0 8px}
 [hidden]{display:none!important}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -46,8 +46,10 @@ p{margin:0 0 8px}
 
 .app{height:100vh;display:flex;flex-direction:column}
 .topbar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg-soft);border-bottom:1px solid var(--bg-line);color:var(--on-bg)}
-.guide{flex:1;font-size:18px;line-height:1.3;font-weight:bold}
-.counter{flex:none;background:var(--accent);color:var(--bg);font-weight:bold;border-radius:99px;padding:5px 14px;font-size:15.5px;white-space:nowrap}
+.tb-text{flex:1;min-width:0}
+.ttl{margin:0;font-size:14px;font-weight:bold;color:var(--on-bg-muted)}
+.guide{font-size:17px;line-height:1.3;font-weight:bold}
+.counter{flex:none;background:var(--accent);color:var(--bg);font-weight:bold;border-radius:99px;padding:5px 14px;font-size:15px;white-space:nowrap}
 .mute{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--bg-line);background:transparent;color:var(--on-bg);display:flex;align-items:center;justify-content:center;padding:0}
 .mute svg{width:22px;height:22px}
 
@@ -71,22 +73,20 @@ p{margin:0 0 8px}
 .st1 #slide .zone.found,.st1 #slide .zone.found:hover{background:var(--warn-soft)}
 .s-title{font-size:4.4cqw;font-weight:bold;color:var(--slide-title);line-height:1.25}
 .s-center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1cqw}
-.s-big{font-size:5.8cqw}
+.s-big{font-size:5.6cqw}
 .s-sub{font-size:3.2cqw;color:var(--muted)}
-.bul{font-size:2.9cqw;margin-top:1.2cqw;padding-inline-start:4.2cqw}
-.bul::before{content:"";position:absolute;inset-inline-start:1.5cqw;top:2cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:var(--slide-a)}
-.s-text{font-size:3cqw;line-height:1.6;margin-top:1.5cqw}
-.s-list{font-size:2.9cqw;line-height:1.75;margin-top:1.5cqw}
-.s-ltr{direction:ltr;text-align:left}
-.s-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:2cqw}
-.s-dense{flex:none;width:47cqw;font-size:2.3cqw;line-height:1.38}
-.s-img{flex:none;width:28cqw;margin-inline-end:6cqw}
-.s-img svg,.post svg{display:block;width:100%;height:auto}
-.s-post{width:52cqw;margin:.6cqw auto 0}
-.post{border:.25cqw solid var(--line);border-radius:1.4cqw;overflow:hidden;background:var(--slide-bg)}
-.post-h{display:flex;align-items:center;gap:1.2cqw;padding:1cqw 1.4cqw;font-size:2.2cqw;font-weight:bold}
-.post-av{width:3.6cqw;height:3.6cqw;border-radius:50%;background:linear-gradient(135deg,var(--slide-a),var(--slide-b))}
-.post-c{padding:1cqw 1.4cqw 1.2cqw;font-size:2.3cqw}
+.bul{font-size:3cqw;margin-top:1.2cqw;padding-inline-start:4.2cqw}
+.bul::before{content:"";position:absolute;inset-inline-start:1.5cqw;top:2.1cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:var(--slide-a)}
+.s-text{font-size:3.1cqw;line-height:1.6;margin-top:1.5cqw}
+.s-row{flex:1;min-height:0;display:flex;align-items:center;gap:3cqw}
+.s-col{flex:1;display:flex;flex-direction:column;gap:1cqw}
+.s-img{flex:none;width:30cqw}
+.s-img svg{display:block;width:100%;height:auto}
+.s-dense{font-size:2.8cqw;line-height:1.4;margin-top:.6cqw}
+/* התקלה המכוונת בשקף 6: עברית מיושרת לשמאל, נקודות בצד הלא נכון */
+.s-ltr{direction:ltr;text-align:left;margin-top:1cqw}
+.s-ltr div{position:relative;font-size:3cqw;margin-top:1.2cqw;padding-left:4.2cqw}
+.s-ltr div::before{content:"";position:absolute;left:1.5cqw;top:1.5cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:var(--slide-a)}
 
 .strip{flex:none;display:flex;align-items:center;gap:6px}
 .nav{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;padding:0}
@@ -110,89 +110,57 @@ p{margin:0 0 8px}
 .note.warnn{border-color:var(--warn);background:var(--warn-soft)}
 .note.okn{border-color:var(--ok);background:var(--ok-soft)}
 .btn{display:inline-block;border:0;border-radius:8px;background:var(--accent);color:var(--bg);font-weight:bold;font-size:16px;padding:10px 18px;text-align:center}
-.btn.locked{opacity:.5}
 .btn.ghost{background:var(--bg-soft);color:var(--on-bg);border:1px solid var(--bg-line)}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.btn-row .btn{flex:1 1 auto;padding:10px 8px;font-size:14.5px}
 .status{list-style:none;margin:0 0 10px;padding:0}
 .status li{padding:2px 0;color:var(--muted)}
 .status li.done{color:var(--ok);font-weight:bold}
-
-.checklist{flex:0 1 auto;max-height:38%;overflow:auto}
-#check{display:flex;flex-wrap:wrap;gap:4px}
-.row{flex:0 0 auto;display:flex;align-items:flex-start;gap:8px;padding:4px 8px;border-radius:6px;font-size:12.5px;background:var(--locked);color:var(--muted)}
-.row .ic{flex:none;width:16px;height:16px;margin-top:1px}
-.row.open{flex:1 1 100%;background:var(--ok-soft);color:var(--text);animation:fade .4s}
-.row.open .ic{color:var(--ok)}
-.tag{flex:none;margin-inline-start:auto;font-size:11px;font-weight:bold;border-radius:99px;padding:0 8px;background:var(--ok);color:var(--card);white-space:nowrap}
-.row.open.rev{background:var(--card);color:var(--muted);outline:1.5px dashed var(--muted);outline-offset:-1.5px}
-.row.open.rev .ic{color:var(--muted)}
-.row.open.rev .tag{background:var(--warn-soft);color:var(--text);outline:1px dashed var(--warn)}
-.rev-item{display:block;width:100%;margin-bottom:4px;padding:3px 8px;font-size:12.5px;line-height:1.35;border:1.5px dashed var(--warn);border-radius:8px;background:var(--warn-soft)}
-.btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.btn-row .btn{flex:1 1 auto;padding:10px 8px;font-size:14.5px}
 .docs{flex:none;display:flex;gap:8px}
 .docs .btn{flex:1;padding:12px 6px;font-size:15.5px}
 
+.found-card{flex:0 1 auto;max-height:36%;overflow:auto}
+.found-list{display:flex;flex-direction:column;gap:4px}
+.empty{color:var(--muted);font-size:13px;margin:0}
+.row{display:flex;align-items:flex-start;gap:8px;padding:5px 8px;border-radius:6px;font-size:13px;background:var(--ok-soft);color:var(--text);animation:fade .4s}
+.row .ic{flex:none;width:16px;height:16px;margin-top:2px;color:var(--ok)}
+.row .tag{flex:none;margin-inline-start:auto;font-size:11px;font-weight:bold;border-radius:99px;padding:0 8px;background:var(--ok);color:var(--card);white-space:nowrap}
+.row.rev{background:var(--card);color:var(--muted);outline:1.5px dashed var(--muted);outline-offset:-1.5px}
+.row.rev .ic{color:var(--muted)}
+.row.rev .tag{background:var(--warn-soft);color:var(--text);outline:1px dashed var(--warn)}
+.rev-item{display:block;width:100%;margin-bottom:5px;padding:5px 9px;font-size:13.5px;line-height:1.4;border:1.5px dashed var(--warn);border-radius:8px;background:var(--warn-soft)}
+
 /* ===== חלונית ===== */
 .modal{position:fixed;inset:0;background:var(--overlay);display:flex;align-items:center;justify-content:center;padding:14px;z-index:10;animation:fade .2s}
-.modal-box{background:var(--card);border-radius:12px;padding:16px 18px;max-width:520px;width:100%;max-height:100%;overflow:auto}
-.modal-box h2{margin:0 0 8px;font-size:18px;color:var(--slide-title)}
-.modal-box ol,.modal-box ul{margin:4px 0 10px;padding-inline-start:22px}
-.modal-box li{margin-bottom:3px}
-.quote{background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-size:16px}
+.modal-box{background:var(--card);border-radius:12px;padding:16px 18px;max-width:560px;width:100%;max-height:100%;overflow:auto}
+.modal-box h2{margin:0 0 4px;font-size:18px;color:var(--slide-title)}
+.modal-box .meta{color:var(--muted);font-size:13.5px;margin-bottom:8px}
+.modal-box ol{margin:4px 0 12px;padding-inline-start:24px;font-size:15px}
+.modal-box li{margin-bottom:4px}
+.quote{background:var(--accent-soft);border-radius:8px;padding:10px 12px;font-size:17px;margin-bottom:12px}
 
-/* ===== שלב 2 ===== */
-#s2{gap:30px}
-#links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#links line{stroke:var(--ok);stroke-width:3;stroke-linecap:round}
-.p-card h3{color:var(--slide-title)}
-.p-card p{margin:0;font-size:15px}
-.lines{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}
-.line{flex:none;display:block;width:100%;padding:6px 10px;border:2px solid transparent;border-radius:8px;background:var(--card);font-size:12.5px}
-.line b{display:block;font-size:14px;color:var(--slide-title)}
-.line.used{border-color:var(--ok);background:var(--ok-soft);cursor:default}
-.faults{flex:0 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:5px}
-.faults .fault{flex:none}
-.fault{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border:2px solid transparent;border-radius:8px;background:var(--card);font-size:13px}
-.fault.sel{border-color:var(--accent);background:var(--accent-soft)}
-.fault.matched{border-color:var(--ok);background:var(--ok-soft);cursor:default}
-.chip{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--warn);color:var(--bg);font-weight:bold;font-size:12px}
-.matched .chip,.used .chip{background:var(--ok);color:var(--card)}
-.line .chip{float:left}
-.fault.solved,.line.solved{border:2px dashed var(--muted);background:var(--locked);color:var(--muted)}
-.solved .chip{background:var(--muted);color:var(--card)}
-.line.solved b{color:var(--muted)}
-.why{display:block;font-size:11.5px;margin-top:2px}
-#links line.solved{stroke:var(--muted);stroke-dasharray:5 6}
-.pane-title{color:var(--on-bg);margin:0}
-
-/* ===== שלב 3 ===== */
+/* ===== מסך סיום ===== */
 #s3{display:block;overflow:auto}
-.end-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#endCheck{display:flex;flex-direction:column;gap:4px}
-.end-grid .row{background:var(--ok-soft);color:var(--text)}
-.end-grid .row .ic{color:var(--ok)}
-.six{margin:0;padding:0;list-style:none}
-.six li{background:var(--accent-soft);border-radius:6px;padding:6px 10px;margin-top:5px;font-weight:bold;color:var(--slide-title)}
-.sum{color:var(--on-bg);font-weight:bold;font-size:17px;text-align:center;margin:12px 0 8px}
-.code-box{text-align:center;font-size:16px;font-weight:bold}
-.end-foot{text-align:center;margin-top:10px}
+.end-card h2{margin:0 0 10px;font-size:18px;color:var(--slide-title)}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.grp h3{margin:0 0 5px;color:var(--slide-title)}
+.grp .row{margin-bottom:4px}
+.sum{color:var(--on-bg);font-weight:bold;font-size:17px;text-align:center;margin:14px 0 10px}
+.end-foot{text-align:center}
 
 @media (max-width:759px){
   body{overflow:auto}
   .app{height:auto;min-height:100vh}
   .topbar{position:sticky;top:0;z-index:5}
+  .ttl{font-size:12.5px}
   .guide{font-size:13.5px}
-  .counter{white-space:normal;max-width:44%;border-radius:12px;font-size:12px;text-align:center}
-  .faults{flex:none;overflow:visible}
+  .counter{white-space:normal;max-width:40%;border-radius:12px;font-size:12px;text-align:center}
   .main{display:flex;flex-direction:column}
-  #s2{gap:12px}
-  #s2 .pane:nth-child(2){order:-1}
   .stage{container-type:inline-size;flex:none;display:block}
   #slide{width:100%}
   .feedback{flex:none;overflow:visible}
-  .checklist{max-height:none;overflow:visible}
-  .lines{flex:none;overflow:visible}
-  .end-grid{grid-template-columns:1fr}
+  .found-card{max-height:none;overflow:visible}
+  .groups{grid-template-columns:1fr}
   .nav{width:38px;height:38px}
   .thumbs{gap:3px}
 }
@@ -201,14 +169,17 @@ p{margin:0 0 8px}
 <body>
 <div class="app" id="app">
   <header class="topbar">
-    <div class="guide" id="guide" aria-live="polite"></div>
+    <div class="tb-text">
+      <h1 class="ttl">המצגת של נגה - מה השתבש?</h1>
+      <div class="guide" id="guide" aria-live="polite"></div>
+    </div>
     <div class="counter" id="counter"></div>
     <button class="mute" id="mute" type="button" aria-label="השתקת צלילים"></button>
   </header>
 
-  <section class="main" id="s01">
+  <section class="main" id="s1">
     <div class="pane">
-      <div class="stage"><div class="sl" id="slide"></div></div>
+      <div class="stage"><div class="sl" id="slide" aria-label="השקף הנוכחי"></div></div>
       <div class="strip">
         <button class="nav" id="prev" type="button" aria-label="השקף הקודם"><svg viewBox="0 0 16 16"><path d="M5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="thumbs" id="thumbs"></div>
@@ -218,208 +189,133 @@ p{margin:0 0 8px}
     <div class="pane">
       <div class="card feedback" id="fb" aria-live="polite"></div>
       <div class="docs">
-        <button class="btn ghost" id="procBtn" type="button" data-modal="proc">נוהל הפרסום של פולאריס</button>
-        <button class="btn ghost" type="button" data-modal="prompt">הפרומפט של רובי</button>
+        <button class="btn ghost" id="rulesBtn" type="button" data-modal="rules">דף הכללים</button>
+        <button class="btn ghost" type="button" data-modal="prompt">הפרומפט של נגה</button>
       </div>
-      <div class="card checklist">
-        <h3>צ'קליסט הבדיקה</h3>
-        <div id="check"></div>
+      <div class="card found-card">
+        <h3>התקלות שמצאתם</h3>
+        <div class="found-list" id="foundList"></div>
       </div>
     </div>
-  </section>
-
-  <section class="main" id="s2" hidden>
-    <div class="pane">
-      <div class="card p-card"><h3>הפרומפט של רובי</h3><p id="p2"></p></div>
-      <div class="lines" id="lines"></div>
-    </div>
-    <div class="pane">
-      <h3 class="pane-title">התקלות שנמצאו</h3>
-      <div class="faults" id="faults"></div>
-      <div class="card feedback" id="fb2" aria-live="polite"></div>
-    </div>
-    <svg id="links" aria-hidden="true"></svg>
   </section>
 
   <section class="main" id="s3" hidden>
-    <div class="end-grid">
-      <div class="card"><h3>צ'קליסט הבדיקה</h3><div id="endCheck"></div></div>
-      <div class="card"><h3>שש השורות של הנחיה למצגת</h3><ul class="six" id="six"></ul></div>
+    <div class="card end-card">
+      <h2>כל התקלות במצגת</h2>
+      <div class="groups" id="groups"></div>
     </div>
-    <p class="sum">שש מתוך שבע התקלות נבעו מהפרומפט. את השביעית רק אדם יכול לעצור.</p>
-    <div class="card code-box">המשיכו לשאלה שמתחת לסימולציה.</div>
+    <p class="sum">המצגת נבנתה מפרומפט של משפט אחד. חזרו לשיעור וענו על השאלה שמתחת לסימולציה.</p>
     <div class="end-foot"><button class="btn ghost" id="restart" type="button">להתחיל מחדש</button></div>
   </section>
 </div>
 
 <div class="modal" id="modal" hidden>
-  <div class="modal-box" role="dialog" aria-modal="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div id="modalBody"></div>
     <button class="btn" id="modalClose" type="button">סגירה</button>
   </div>
 </div>
 
 <script>
-const PROMPT_TEXT = 'תכין מצגת על איך מעלים פוסט לעמוד של פולאריס, בשביל המתלמדים החדשים.';
+const PROMPT_TEXT = 'תכין מצגת על ליל המטאורים';
 
 const MODALS = {
-  proc: '<h2>נוהל הפרסום של פולאריס</h2>' +
-    '<ol><li>כותבים טקסט קצר, עד שלוש שורות.</li>' +
-    '<li>בוחרים תמונה שמתאימה לתוכן.</li>' +
-    '<li>בודקים את הפוסט בארבע השאלות המסננות: האם זה חוקי? האם זה מבייש את האחר? האם זה מתאים לי? האם זה נועד לעשות טוב?</li>' +
-    '<li>שולחים לאישור צוות התוכן.</li>' +
-    '<li>רק אחרי האישור מפרסמים.</li></ol>' +
-    '<p><b>כללים נוספים:</b></p>' +
-    '<ul><li>לא מעלים תמונה של אדם בלי רשותו.</li>' +
-    '<li>לא מתייגים מיקום. המפקדה סודית.</li>' +
-    '<li>תמונה שנוצרה בבינה מלאכותית מסמנים: "נוצר בעזרת בינה מלאכותית".</li></ul>',
-  prompt: '<h2>הפרומפט של רובי</h2><p class="quote">' + PROMPT_TEXT + '</p>'
+  rules: '<h2 id="modalTitle">דף הכללים</h2>' +
+    '<div class="meta">ליל צפייה בפרסאידים | מצפה הכוכבים | ד"ר נגה צדק</div>' +
+    '<ol>' +
+    '<li>מגיעים עד 20:30, לפני שמחשיך. בחניה נוסעים עם אורות חניה בלבד.</li>' +
+    '<li>רק אור אדום. פנס לבן מסנוור את כולם. אפשר לכסות פנס רגיל בצלופן אדום.</li>' +
+    '<li>טלפונים: מסך מעומעם ובלי פלאש.</li>' +
+    '<li>העיניים צריכות בערך 20 דקות בחושך כדי לראות טוב. הבזק של אור לבן מקלקל את זה.</li>' +
+    '<li>לא צריך טלסקופ כדי לראות מטאורים. שוכבים על מחצלת ומסתכלים למעלה.</li>' +
+    '<li>מה מביאים: בגדים חמים (בלילה במדבר קר, גם באוגוסט), מחצלת או כיסא מתקפל, מים, פנס אדום.</li>' +
+    '<li>הכי הרבה מטאורים רואים אחרי חצות.</li>' +
+    '<li>מטאור הוא לא כוכב שנופל. זה גרגר אבק קטן, שרובו קטן מגרגר חול, שנכנס לאטמוספרה במהירות גבוהה מאוד, מתחמם ומאיר.</li>' +
+    '<li>מי שמגיע עם טלסקופ מציב אותו באזור המסומן מאחורי המבנה, עד השקיעה.</li>' +
+    '<li>ילדים נשארים ליד ההורים. לא רצים בחושך באזור הטלסקופים.</li>' +
+    '</ol>',
+  prompt: '<h2 id="modalTitle">הפרומפט של נגה</h2><p class="quote">"' + PROMPT_TEXT + '"</p>'
 };
 
-const ORDER = ['F1','F2','F3','F4','F5','F6','F7'];
+const ORDER = ['F1','F2','F3','F4','F5','F6'];
+const CATS = ['רצף','אורך','עיצוב','תוכן','התאמה לקהל'];
 
 /* באפשרויות: הראשונה תמיד הנכונה. הממשק מערבב. */
 const FAULTS = {
-  F1:{slide:2,
-    searchHint:'השוו את מה שכתוב בשקפים לנוהל הפרסום. יש משפט שהנוהל אומר בדיוק את ההפך ממנו.',
-    options:['המשפט סותר את נוהל הפרסום','המשפט ארוך מדי בשביל שקף','המשפט כתוב בשפה קשה מדי'],
-    qHint:'פתחו את נוהל הפרסום והשוו.',
-    explain:'בנוהל כתוב שמפרסמים רק אחרי אישור צוות התוכן. הבינה כתבה משהו שסותר את המידע.',
-    checkName:'נכונות', checkQ:'התוכן תואם למידע שנתתי?',
-    short:'שקף 2: "אפשר לפרסם מיד, בלי לחכות לאישור"',
-    line:'info',
-    mHint:'מאיפה הבינה הייתה אמורה לדעת שצריך אישור?',
-    mExplain:'רובי לא צירף לבינה את נוהל הפרסום, אז היא השלימה לבד והמציאה כלל.'},
-  F2:{slide:3,
-    searchHint:'חשבו מה המתלמדים צריכים לדעת לעשות אחרי המצגת. יש שקף שלא מקדם אותם לשם.',
-    options:['השקף לא מלמד איך מעלים פוסט','יש בשקף מידע שסותר את הנוהל','השקף כתוב בשפה שקשה להבין'],
-    qHint:'מה המתלמדים צריכים לדעת לעשות אחרי המצגת?',
-    explain:'השקף נכון ונעים לקריאה, אבל הוא לא משרת את המטרה: ללמד את נוהל הפרסום.',
-    checkName:'התאמה למטרה', checkQ:'אחרי המצגת, הצופים יודעים את מה שהם צריכים לדעת?',
-    short:'שקף 3: שקף שלם על רשתות חברתיות באופן כללי',
-    line:'goal',
-    mHint:'רובי כתב לבינה על מה המצגת. האם הוא כתב גם בשביל מה?',
-    mExplain:'רובי כתב רק נושא. בלי מטרה, הבינה כתבה על רשתות חברתיות באופן כללי.'},
-  F3:{slide:4,
-    searchHint:'קראו את שלבי הפרסום לפי הסדר, ודמיינו שאתם מבצעים אותם.',
-    options:['השלבים בסדר לא נכון','חסר אחד מהשלבים שבנוהל','יש בשקף יותר מדי שלבים'],
-    qHint:'מה יקרה אם מבצעים את השלבים בדיוק לפי הסדר בשקף?',
-    explain:'לפי השקף מפרסמים בשלב הראשון ושולחים לאישור רק בסוף. בנוהל הסדר הפוך.',
-    checkName:'מבנה', checkQ:'הסדר הגיוני? יש פתיחה וסיום? כל שקף עוסק ברעיון אחד?',
-    short:'שקף 4: שלבי הפרסום בסדר לא נכון',
-    line:'structure',
-    mHint:'באיזה שלב אפשר היה לתפוס סדר שגוי, עוד לפני שיש מצגת?',
-    mExplain:'אילו רובי היה מבקש קודם רק מבנה, הוא היה רואה שהשלבים הפוכים ומתקן לפני שנבנתה מצגת.'},
-  F4:{slide:5,
-    searchHint:'דמיינו שהמצגת מוקרנת ואתם יושבים בשורה האחרונה.',
-    options:['יש יותר מדי טקסט בשקף','הטקסט לא קשור לנושא השקף','יש בטקסט מידע לא נכון'],
-    qHint:'נסו לקרוא את השקף בחמש שניות.',
-    explain:'התוכן בסדר, אבל עשר שורות בשקף אחד אי אפשר לקרוא בהקרנה.',
-    checkName:'קריאות', checkQ:'לא יותר מדי טקסט? אפשר לקרוא מרחוק?',
-    short:'שקף 5: יותר מדי טקסט בשקף אחד',
-    line:'amount',
-    mHint:'רובי ביקש מצגת. הוא אמר כמה טקסט יהיה בכל שקף?',
-    mExplain:'בלי הגבלה, הבינה כתבה כמה שרצתה.'},
-  F5:{slide:5,
-    searchHint:'הסתכלו על התמונות ועל הכיוון של הטקסט.',
-    options:['התמונה לא מתאימה והכותרת מיושרת לשמאל','התמונה קטנה מדי והכותרת ארוכה מדי','התמונה מטושטשת והכותרת בצבע לא קריא'],
-    qHint:'הסתכלו על התמונה ועל הצד שבו מתחילה הכותרת.',
-    explain:'פיצה לא קשורה לפרסום בפולאריס, והכותרת העברית מיושרת לשמאל, עם נקודה בתחילת השורה.',
-    checkName:'תמונות ועיצוב', checkQ:'כל תמונה מתאימה לתוכן? העברית מיושרת מימין לשמאל?',
-    short:'שקף 5: תמונה לא מתאימה וכותרת מיושרת לשמאל',
-    line:'design',
-    mHint:'מה רובי לא ביקש על כיוון הטקסט ועל התמונות?',
-    mExplain:'הבינה לא קיבלה שום הנחיה על כיוון הטקסט ועל התאמת התמונות.'},
-  F6:{slide:6,
-    searchHint:'קראו את השקפים כאילו זה היום הראשון שלכם בפולאריס. יש מילים שלא הייתם מבינים?',
-    options:['הטיפ כתוב במילים שמתלמדים חדשים לא מכירים','הטיפ סותר את מה שכתוב בנוהל הפרסום','הטיפ ארוך מדי, ואי אפשר לקרוא אותו מרחוק'],
-    qHint:'קראו את הטיפ כאילו זה היום הראשון שלכם.',
-    explain:'אנגייג\'מנט, CTA ואלגוריתם הפיד הם מונחים של אנשי שיווק. מתלמד חדש לא יבין מה לעשות.',
-    checkName:'התאמה לקהל', checkQ:'הקהל מכיר את המילים? הדוגמאות מהעולם שלו?',
-    short:'שקף 6: מילים שהמתלמדים החדשים לא מכירים',
-    line:'audience',
-    mHint:'רובי כתב "המתלמדים החדשים". מה הבינה לא ידעה עליהם?',
-    mExplain:'"מתלמדים חדשים" זה לא מספיק. הבינה לא ידעה מה הם כבר מכירים.'},
-  F7:{slide:7,
-    searchHint:'דמיינו שאתם האדם שמופיע בפוסט.',
-    options:['הפוסט מבייש את נדב, והתמונה עלתה בלי רשותו','הפוסט לא מצחיק, והכיתוב שלו ארוך מדי','הפוסט לא ברור, וחסר בו תיוג של המיקום'],
-    qHint:'איך הייתם מרגישים אילו זה הייתם אתם?',
-    explain:'פוסט שלועג לאדם ומשתמש בתמונה שלו בלי רשות נכשל בשאלה "האם זה מבייש את האחר?", וגם סותר את נוהל הפרסום.',
-    checkName:'ארבע השאלות המסננות', checkQ:'חוקי? מבייש את האחר? מתאים לי? נועד לעשות טוב?',
-    short:'שקף 7: פוסט שלועג לנדב',
-    line:'none',
-    mHint:'האם יש הנחיה שהייתה גורמת לבינה לא לטעות כאן, או שזו החלטה של מי שמפרסם?',
-    mExplain:'ההחלטה מה ראוי לפרסם היא של האדם. את זה בודקים בארבע השאלות המסננות ועוצרים לפני שמפרסמים.'}
+  F1:{slide:1, cat:'עיצוב',
+    options:['התמונה לא מתאימה לנושא','הכותרת לא ברורה','חסר תאריך'],
+    hint:'חשבו מתי מתקיים האירוע, ומה רואים בשמיים בזמן הזה.',
+    explain:'האירוע מתקיים בלילה, אבל בתמונה יש שמש במקום שמיים כהים עם מטאורים.'},
+  F2:{slide:2, cat:'התאמה לקהל',
+    options:['יש מילים שילדים לא מכירים','המידע לא נכון','השקף קצר מדי'],
+    hint:'דמיינו ילד בן 8 שקורא את השקף. אילו מילים הוא יבין?',
+    explain:'מטאורואידים, רדיאנט ו-ZHR הן מילים של אסטרונומים. ילדים והורים לא יבינו אותן.'},
+  F3:{slide:3, cat:'רצף',
+    options:['שקף הסיכום מופיע באמצע','חסרה בשקף תמונה','הכותרת ארוכה מדי'],
+    hint:'חשבו איפה במצגת מופיע בדרך כלל שקף סיכום.',
+    explain:'שקף הסיכום מופיע באמצע המצגת, ואחריו יש עוד שלושה שקפים.'},
+  F4:{slide:4, cat:'תוכן',
+    options:['הפנס סותר את דף הכללים','חסר בשקף פריט','הרשימה ארוכה מדי'],
+    hint:'קראו שוב את כלל 2 בדף הכללים.',
+    explain:'לפי דף הכללים מביאים רק פנס אדום. פנס לבן מסנוור את כולם.'},
+  F5:{slide:5, cat:'אורך',
+    options:['יש יותר מדי טקסט בשקף','חסרים כללים','הצבע לא מתאים'],
+    hint:'נסו לקרוא את השקף בחמש שניות, כאילו אתם יושבים בשורה האחרונה.',
+    explain:'כל כללי האור נדחסו לפסקה אחת ארוכה, ואי אפשר לקרוא אותה מרחוק.'},
+  F6:{slide:6, cat:'עיצוב',
+    options:['הטקסט מיושר לשמאל','חסרה כותרת','יש מעט מדי נקודות'],
+    hint:'הסתכלו מאיזה צד מתחילות השורות, ואיפה נמצאות הנקודות.',
+    explain:'הטקסט בעברית מיושר לשמאל, והנקודות נמצאות בצד הלא נכון.'}
 };
 
-const LINES = [
-  {id:'goal', name:'נושא ומטרה', ex:'מצגת על נוהל הפרסום בעמוד של פולאריס, כדי שהמתלמדים יידעו את חמשת השלבים ויפרסמו בלי טעויות.'},
-  {id:'audience', name:'קהל יעד', ex:'קהל היעד: מתלמדים חדשים בכיתות ח\'-ט\'. הם משתמשים ברשתות חברתיות, אבל לא מכירים מונחים מקצועיים של שיווק.'},
-  {id:'structure', name:'מבנה', ex:'בנה קודם רק מבנה: כותרת לכל שקף לפי סדר השלבים בנוהל. עדיין אל תבנה את המצגת.'},
-  {id:'info', name:'מידע', ex:'השתמש רק במידע שבנוהל המצורף. אם חסר מידע, כתוב [חסר מידע].'},
-  {id:'amount', name:'כמות טקסט', ex:'בכל שקף כותרת קצרה ועד 3 נקודות קצרות.'},
-  {id:'design', name:'עיצוב ושפה', ex:'בעברית מימין לשמאל. תמונה אחת בכל שקף, שמתאימה לתוכן שלו.'},
-  {id:'none', name:'אף שורה', ex:'אף שורה בפרומפט לא הייתה מונעת את זה. את זה בודקים ועוצרים בעצמנו.'}
-];
-
-const GUIDES = [
-  'לפני שבודקים, פתחו וקראו את נוהל הפרסום של פולאריס.',
-  'במצגת של רובי מסתתרות 7 תקלות. מצאו לפחות 3. לחצו על המקום המדויק בשקף שבו משהו לא בסדר.',
-  'לכל תקלה שמצאתם, מצאו את השורה שהייתה חסרה בפרומפט של רובי.',
-  'סיימתם. עכשיו אתם יודעים מה בודקים במצגת, ומאיפה מגיעות התקלות.'
-];
+const GUIDE_SEARCH = 'פתחו את דף הכללים של ליל הצפייה, ועברו על כל ששת השקפים. לחצו על כל מקום שבו משהו לא בסדר.';
+const GUIDE_REVEAL = 'אלה התקלות שלא מצאתם. לחצו על כל אחת כדי לראות אותה בשקף.';
+const GUIDE_END = 'סיימתם. כך נראות כל התקלות במצגת.';
+const MIN_FOUND = 3;
+const NUM_SLIDES = 6;
 
 /* ===== גרפיקה ===== */
-const SVG_PIZZA = '<svg viewBox="0 0 120 120" role="img" aria-label="משולש פיצה">' +
-  '<path d="M60 114L13 24Q60 4 107 24Z" fill="#f6c453"/>' +
-  '<path d="M13 24Q60 4 107 24L102 34Q60 16 18 34Z" fill="#c98a3c"/>' +
-  '<circle cx="47" cy="50" r="8" fill="#d9483b"/><circle cx="74" cy="54" r="7" fill="#d9483b"/><circle cx="60" cy="82" r="7" fill="#d9483b"/>' +
-  '<circle cx="62" cy="38" r="3" fill="#5a8f3c"/><circle cx="49" cy="70" r="3" fill="#5a8f3c"/><circle cx="72" cy="72" r="3" fill="#5a8f3c"/></svg>';
+function sunSVG(){
+  let rays = '';
+  for (let i = 0; i < 8; i++){
+    const a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
+    rays += '<line x1="' + (60 + 32 * c).toFixed(1) + '" y1="' + (60 + 32 * s).toFixed(1) +
+      '" x2="' + (60 + 45 * c).toFixed(1) + '" y2="' + (60 + 45 * s).toFixed(1) + '"/>';
+  }
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="שמש בשמיים כחולים">' +
+    '<rect width="120" height="120" rx="10" fill="#bfe6fb"/>' +
+    '<g stroke="#f6b73c" stroke-width="5" stroke-linecap="round">' + rays + '</g>' +
+    '<circle cx="60" cy="60" r="24" fill="#ffd23f"/></svg>';
+}
+const SVG_SUN = sunSVG();
 
-const SVG_SLEEP = '<svg viewBox="0 0 240 104" role="img" aria-label="נער ישן עם הראש על המקלדת">' +
-  '<rect width="240" height="104" fill="#e3eefb"/>' +
-  '<rect x="158" y="18" width="62" height="44" rx="4" fill="#27384f"/><rect x="163" y="23" width="52" height="34" rx="2" fill="#7fd0f0"/>' +
-  '<rect x="184" y="62" width="10" height="16" fill="#27384f"/>' +
-  '<path d="M18 104V74Q18 54 44 54H78Q96 54 98 72V104Z" fill="#2badde"/>' +
-  '<rect x="78" y="74" width="74" height="9" rx="3" fill="#8a94a6"/>' +
-  '<ellipse cx="110" cy="62" rx="25" ry="18" fill="#f2c9a0"/>' +
-  '<path d="M86 58Q88 38 112 42Q134 44 135 58Q118 50 86 58Z" fill="#4a3426"/>' +
-  '<path d="M112 64q6 4 12 0" fill="none" stroke="#4a3426" stroke-width="2" stroke-linecap="round"/>' +
-  '<rect x="48" y="78" width="72" height="13" rx="6.5" fill="#f2c9a0"/>' +
-  '<rect y="84" width="240" height="20" fill="#b98b5e"/>' +
-  '<text x="114" y="32" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#6c63d9" direction="ltr">Zzz</text></svg>';
-
-const ICON_LOCK = '<svg class="ic" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-const ICON_CHECK = '<svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.5 8.2l2.4 2.4 4.6-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_CHECK = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.5 8.2l2.4 2.4 4.6-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICON_SOUND = '<svg viewBox="0 0 18 18"><path d="M2 7v4h3l4 3V4L5 7z" fill="currentColor"/><path d="M12 6q2 3 0 6M14.2 4q3.4 5 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 const ICON_MUTED = '<svg viewBox="0 0 18 18"><path d="M2 7v4h3l4 3V4L5 7z" fill="currentColor"/><path d="M12 6.5l4 5M16 6.5l-4 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
 /* ===== שקפים. data-z: קוד תקלה או ok ===== */
-function zone(z, cls, html, attrs){
-  return '<div class="zone ' + cls + '" data-z="' + z + '"' + (attrs || '') + '>' + html + '</div>';
+function zone(z, cls, html){
+  return '<div class="zone ' + cls + '" data-z="' + z + '">' + html + '</div>';
 }
 const SLIDES = [
+  () => '<div class="s-row"><div class="s-col">' +
+    zone('ok','s-title s-big','ליל המטאורים במצפה') +
+    zone('ok','s-sub','ליל צפייה בפרסאידים למשפחות') + '</div>' +
+    zone('F1','s-img',SVG_SUN) + '</div>',
+  () => zone('ok','s-title','מה זה מטאור?') +
+    zone('F2','s-text','מטאורואידים מזרם הפרסאידים נכנסים לאטמוספרה. הרדיאנט נמצא בקבוצת פרסאוס, וה-ZHR מגיע לכ-100.'),
   () => '<div class="s-center">' +
-    zone('ok','s-title s-big','מעלים פוסט לעמוד של פולאריס') +
-    zone('ok','s-sub','מצגת למתלמדים החדשים') + '</div>',
-  () => zone('ok','s-title','מי מפרסם בעמוד?') +
-    zone('F1','bul','כל מתלמד יכול לפרסם מיד, בלי לחכות לאישור') +
-    zone('ok','bul','הפוסטים מספרים על הפעילות של פולאריס') +
-    zone('ok','bul','כל פוסט כולל טקסט ותמונה'),
-  () => zone('F2','s-title','למה כולם אוהבים רשתות חברתיות?') +
-    zone('F2','s-text','רשתות חברתיות מחברות בין אנשים מכל העולם. הן מאפשרות לשתף רגעים, לגלות תחביבים חדשים ולהישאר בקשר עם חברים. יש בהן גם מקום ליצירה, להומור ולהשראה.'),
-  () => zone('ok','s-title','שלבי הפרסום') +
-    zone('F3','s-list','<div>1. לוחצים על "פרסם"</div><div>2. בוחרים תמונה</div><div>3. כותבים טקסט קצר</div><div>4. בודקים בארבע השאלות המסננות</div><div>5. שולחים לאישור צוות התוכן</div>'),
-  () => zone('F5','s-title s-ltr','בוחרים תמונה וכותבים טקסט.',' dir="ltr"') +
-    '<div class="s-row">' +
-    zone('F4','s-dense','כדי לכתוב טקסט טוב לפוסט, חשוב לחשוב קודם על מה רוצים להגיד. כדאי לפתוח במשפט שמושך תשומת לב. אחר כך מספרים מה קרה ומתי. משתמשים במילים פשוטות וברורות. לא כותבים משפטים ארוכים מדי. בודקים שאין שגיאות כתיב. אפשר להוסיף אימוג\'י אחד או שניים, אבל לא יותר. כדאי לסיים בשאלה או בהזמנה לתגובה. קוראים את הטקסט שוב לפני ששולחים. ואם יש ספק, מבקשים מחבר לקרוא.') +
-    zone('F5','s-img',SVG_PIZZA) + '</div>',
-  () => zone('ok','s-title','טיפים מתקדמים') +
-    zone('F6','bul','כדי להגדיל את האנגייג\'מנט, הוסיפו CTA ותזמנו את הפוסט לפי האלגוריתם של הפיד') +
-    zone('ok','bul','תמונה שנוצרה בבינה מלאכותית מסמנים: נוצר בעזרת בינה מלאכותית'),
-  () => zone('ok','s-title','דוגמה לפוסט מצחיק') +
-    zone('F7','s-post','<div class="post"><div class="post-h"><span class="post-av"></span><span>פולאריס</span></div>' + SVG_SLEEP +
-      '<div class="post-c">נדב שוב נרדם באמצע השיעור 😂😂 מי עוד חושב שהכיתה היא המיטה שלו?</div></div>')
+    zone('F3','s-title s-big','סיכום: נתראה בחוץ!') +
+    zone('F3','s-sub','תודה שהקשבתם! עכשיו יוצאים לשמיים ונהנים מהמטאורים.') + '</div>',
+  () => zone('ok','s-title','מה מביאים?') +
+    zone('ok','bul','בגדים חמים') +
+    zone('ok','bul','מחצלת') +
+    zone('ok','bul','מים') +
+    zone('F4','bul','פנס לבן חזק כדי לראות בחושך'),
+  () => zone('ok','s-title','כללי האור') +
+    zone('F5','s-dense','כשמגיעים לחניה, נוסעים עם אורות חניה בלבד ולא עם האורות הרגילים של הרכב. במהלך כל הערב משתמשים רק באור אדום, כי פנס לבן מסנוור את כל מי שנמצא בסביבה. אם אין לכם פנס אדום, אפשר לכסות פנס רגיל בצלופן אדום. גם הטלפונים צריכים התאמה: מעמעמים את המסך עד הסוף, ולא משתמשים בפלאש בשום מצב. העיניים צריכות בערך 20 דקות בחושך כדי להתרגל ולראות טוב את השמיים. כל הבזק של אור לבן, אפילו לשנייה אחת, מקלקל את ההתרגלות, ואז צריך לחכות שוב מההתחלה. לכן כדאי להכין מראש את כל מה שצריך, ולא לחפש דברים בתיק עם האור של הטלפון.'),
+  () => zone('ok','s-title','איך מסתכלים?') +
+    zone('F6','s-ltr','<div>שוכבים על מחצלת ומסתכלים למעלה</div><div>לא צריך טלסקופ, רק עיניים</div><div>מחכים בערך 20 דקות בחושך, כדי שהעיניים יתרגלו</div><div>הכי הרבה מטאורים רואים אחרי חצות</div>')
 ];
 function slideHTML(i){
   return '<div class="sl-in"><div class="band"></div>' + SLIDES[i]() + '</div>';
@@ -431,16 +327,15 @@ const app = $('app'), slideEl = $('slide');
 let S, muted = false, actx = null;
 
 function newState(){
-  return {stage:0, slide:0, visited:new Set([0]), procOpened:false,
-    found:{}, opened:{}, misses:0, q:null, allOpen:false,
-    reveal:false, revealed:{}, shown:{},
-    sel:null, matched:{}, mErr:{}};
+  return {stage:0, slide:0, visited:new Set([0]), rulesOpened:false,
+    found:{}, done:{}, revealed:{}, misses:{}, q:null, reveal:false};
 }
 const count = o => ORDER.filter(f => o[f]).length;
 const isMobile = () => window.matchMedia('(max-width:759px)').matches;
+const faultOfSlide = i => ORDER.find(f => FAULTS[f].slide - 1 === i);
 
 /* ===== צליל ===== */
-function note(f, t, d, v){
+function tone(f, t, d, v){
   const o = actx.createOscillator(), g = actx.createGain();
   o.type = 'sine'; o.frequency.value = f;
   g.gain.setValueAtTime(0.0001, t);
@@ -457,8 +352,8 @@ function snd(kind){
     actx = actx || new AC();
     if (actx.state === 'suspended') actx.resume();
     const t = actx.currentTime;
-    if (kind === 'ok'){ note(660, t, 0.14, 0.07); note(880, t + 0.1, 0.2, 0.07); }
-    else note(196, t, 0.25, 0.06);
+    if (kind === 'ok'){ tone(660, t, 0.14, 0.07); tone(880, t + 0.1, 0.2, 0.07); }
+    else tone(196, t, 0.25, 0.06);
   } catch (e) {}
 }
 function renderMute(){
@@ -467,111 +362,108 @@ function renderMute(){
 }
 
 /* ===== תצוגה כללית ===== */
-function fb(){ return S.stage === 2 ? $('fb2') : $('fb'); }
-const MIN_FOUND = 3;
-/* אפשר להמשיך לשלב הבא: נמצאו לפחות 3, ואין שאלה פתוחה */
-function canProceed(){
-  return S.stage === 1 && !S.reveal && !S.allOpen && count(S.opened) >= MIN_FOUND && !(S.q && !S.q.done);
+function canFinish(){
+  return S.stage === 1 && !S.reveal && count(S.done) >= MIN_FOUND && count(S.done) < ORDER.length && !(S.q && !S.q.done);
 }
-/* תקלות שהתלמידים מתאימים להן שורה בשלב 2: מה שמצאו בעצמם, ותמיד F7 */
-const needsMatch = f => !S.revealed[f] || f === 'F7';
-const NEXT_BTN = '<button class="btn" type="button" data-act="next">ממשיכים לשלב הבא</button>';
+const FINISH_BTN = '<button class="btn" type="button" data-act="finish">סיימתי לחפש</button>';
 function say(html, scroll){
-  const el = fb();
-  if (canProceed() && html.indexOf('data-act="next"') < 0) html += '<div class="btn-row">' + NEXT_BTN + '</div>';
+  const el = $('fb');
+  if (canFinish() && html.indexOf('data-act="finish"') < 0) html += '<div class="btn-row">' + FINISH_BTN + '</div>';
   el.innerHTML = '<div>' + html + '</div>';
   el.scrollTop = 0;
   if (scroll && isMobile()) el.scrollIntoView({block:'nearest'});
 }
 function updateBar(){
-  $('guide').textContent = GUIDES[S.stage];
+  $('guide').textContent = S.stage === 3 ? GUIDE_END : S.reveal ? GUIDE_REVEAL : GUIDE_SEARCH;
   const c = $('counter');
-  c.hidden = S.stage === 3 || S.stage === 0;
-  if (S.stage === 1) c.textContent = 'נמצאו ' + count(S.found) + ' מתוך 7 (כדי להמשיך: לפחות ' + MIN_FOUND + ')';
-  if (S.stage === 2){
-    const need = ORDER.filter(needsMatch);
-    c.textContent = 'הותאמו ' + need.filter(f => S.matched[f]).length + ' מתוך ' + need.length;
-  }
+  c.hidden = S.stage === 3;
+  c.textContent = 'נמצאו ' + count(S.found) + ' מתוך ' + ORDER.length + ' (כדי להמשיך: לפחות ' + MIN_FOUND + ')';
 }
 function showStage(){
-  $('s01').hidden = S.stage > 1;
-  $('s2').hidden = S.stage !== 2;
+  $('s1').hidden = S.stage === 3;
   $('s3').hidden = S.stage !== 3;
   app.classList.toggle('st1', S.stage === 1 && !S.reveal);
+  app.classList.toggle('locked0', S.stage === 0 && !S.rulesOpened);
+  $('rulesBtn').classList.toggle('ghost', S.rulesOpened);
+  $('rulesBtn').classList.toggle('halo', !S.rulesOpened);
   updateBar();
 }
 
 /* ===== מציג המצגת ===== */
 function renderSlide(){
   slideEl.innerHTML = slideHTML(S.slide);
+  slideEl.setAttribute('aria-label', 'שקף ' + (S.slide + 1) + ' מתוך ' + NUM_SLIDES);
   slideEl.querySelectorAll('.zone').forEach(z => {
-    if (S.found[z.dataset.z] || S.shown[z.dataset.z]) z.classList.add('found');
+    const f = z.dataset.z;
+    if (S.found[f] || (S.revealed[f] && S.reveal)) z.classList.add('found');
     if (S.stage === 1 && !S.reveal){ z.tabIndex = 0; z.setAttribute('role', 'button'); }
   });
   $('thumbs').querySelectorAll('.thumb').forEach((t, i) => t.classList.toggle('cur', i === S.slide));
   $('prev').disabled = S.slide === 0;
-  $('next').disabled = S.slide === 6;
+  $('next').disabled = S.slide === NUM_SLIDES - 1;
 }
 function buildThumbs(){
   $('thumbs').innerHTML = SLIDES.map((s, i) =>
     '<button class="thumb sl" type="button" data-i="' + i + '" aria-label="שקף ' + (i + 1) + '">' + slideHTML(i) + '</button>').join('');
 }
 function goSlide(i){
-  if (i < 0 || i > 6) return;
-  /* עד שפותחים את הנוהל, הדפדוף נעול */
-  if (S.stage === 0 && !S.procOpened){
-    if (i !== S.slide){ snd('bad'); renderIntro(true); if (isMobile()) $('fb').scrollIntoView({block:'nearest'}); }
+  if (i < 0 || i >= NUM_SLIDES) return;
+  /* עד שפותחים את דף הכללים, הדפדוף נעול */
+  if (S.stage === 0 && !S.rulesOpened){
+    if (i !== S.slide){ snd('bad'); renderIntro(true); }
     return;
   }
   S.slide = i; S.visited.add(i);
   renderSlide();
-  checkIntro();
+  if (S.stage === 0){ checkIntro(); return; }
   /* שאלה שכבר נענתה לא נשארת על המסך כשעוברים שקף */
-  if (S.stage === 1 && S.q && S.q.done && !S.allOpen) contSearch();
+  if (S.stage === 1 && !S.reveal && S.q && S.q.done && count(S.done) < ORDER.length) contSearch();
 }
-/* שורת צ'קליסט פתוחה, עם תווית: מצאתם או נחשף */
-function rowHTML(f, i){
-  const rev = S.revealed[f];
-  return '<div class="row open' + (rev ? ' rev' : '') + '">' + ICON_CHECK +
-    '<span><b>' + (i + 1) + '. ' + FAULTS[f].checkName + '</b> - ' + FAULTS[f].checkQ + '</span>' +
-    '<span class="tag">' + (rev ? 'נחשף' : 'מצאתם') + '</span></div>';
+function renderFound(){
+  const list = ORDER.filter(f => S.done[f] || (S.reveal && S.revealed[f]));
+  $('foundList').innerHTML = list.length ? list.map(rowHTML).join('') : '<p class="empty">עוד לא מצאתם תקלות.</p>';
 }
-function renderChecklist(){
-  $('check').innerHTML = ORDER.map((f, i) => S.opened[f] || S.revealed[f]
-    ? rowHTML(f, i)
-    : '<div class="row">' + ICON_LOCK + '<span>' + (i + 1) + '. ?</span></div>').join('');
+function rowHTML(f){
+  const rev = !S.done[f];
+  return '<div class="row' + (rev ? ' rev' : '') + '">' + ICON_CHECK +
+    '<span><b>שקף ' + FAULTS[f].slide + ', ' + FAULTS[f].cat + ':</b> ' + FAULTS[f].explain + '</span>' +
+    '<span class="tag">' + (rev ? 'נחשפה' : 'נמצאה') + '</span></div>';
 }
 
-/* ===== שלב 0 ===== */
-function introReady(){ return S.procOpened; }
+/* ===== לפני החיפוש ===== */
+function introReady(){ return S.rulesOpened && S.visited.size === NUM_SLIDES; }
 function renderIntro(warn){
-  say('<p>רובי הכין את המצגת הזו בעזרת בינה מלאכותית. לפני שבודקים אותה, קראו את נוהל הפרסום של פולאריס, כדי לדעת מה אמור להופיע במצגת.</p>' +
+  const left = NUM_SLIDES - S.visited.size;
+  let note;
+  if (!S.rulesOpened) note = warn
+    ? '<p class="note warnn">קודם פתחו את דף הכללים וקראו אותו. הכפתור המודגש נמצא כאן למטה.</p>'
+    : '<p>התחילו בפתיחת דף הכללים.</p>';
+  else note = warn
+    ? '<p class="note warnn">קודם עברו על כל ששת השקפים. נשארו עוד ' + left + '.</p>'
+    : '<p>עכשיו עברו על כל ששת השקפים, בחצים או בתמונות הקטנות.</p>';
+  say('<p>ד"ר נגה צדק, אסטרונומית במצפה כוכבים, מארגנת ליל צפייה פתוח במטר המטאורים הפרסאידים. היא ביקשה מבינה מלאכותית מצגת שתוקרן למשפחות עם ילדים לפני שיוצאים לצפות.</p>' +
+    '<p>בדקו את המצגת מול דף הכללים של האירוע.</p>' +
     '<ul class="status">' +
-    '<li class="' + (S.procOpened ? 'done' : '') + '">נוהל הפרסום: ' + (S.procOpened ? 'נקרא' : 'עוד לא נפתח') + '</li>' +
-    '</ul>' +
-    (warn ? '<p class="note warnn">קודם פתחו את נוהל הפרסום וקראו אותו. הכפתור המודגש נמצא כאן למטה. בלי לדעת מה אמור להופיע במצגת, אי אפשר לדעת מה לא בסדר.</p>'
-          : '<p>אחרי שתפתחו את הנוהל, תוכלו להתחיל לחפש תקלות.</p>'));
+    '<li class="' + (S.rulesOpened ? 'done' : '') + '">דף הכללים: ' + (S.rulesOpened ? 'נפתח' : 'עוד לא נפתח') + '</li>' +
+    '<li class="' + (left === 0 ? 'done' : '') + '">שקפים שעברתם עליהם: ' + S.visited.size + ' מתוך ' + NUM_SLIDES + '</li></ul>' +
+    note, warn);
 }
-/* החיפוש מתחיל מעצמו כשהנוהל נקרא וכל השקפים נצפו */
+/* החיפוש מתחיל מעצמו כשדף הכללים נפתח וכל השקפים נצפו */
 function checkIntro(){
-  /* עד שהנוהל נפתח, הכפתור שלו מודגש */
-  $('procBtn').classList.toggle('ghost', S.procOpened);
-  $('procBtn').classList.toggle('halo', !S.procOpened);
-  app.classList.toggle('locked0', !S.procOpened);
+  showStage();
   if (S.stage !== 0) return;
-  if (introReady()) startSearch(); else { renderIntro(); updateBar(); }
-}
-function startSearch(){
-  S.stage = 1;
-  showStage(); renderSlide();
-  say('<p class="note okn">פתחתם את נוהל הפרסום. עכשיו אפשר לחפש תקלות.</p><p>לחצו על המקום המדויק בשקף שבו משהו לא בסדר. אפשר לדפדף בין השקפים ולפתוח את הנוהל בכל רגע.</p>');
+  if (introReady()){
+    S.stage = 1;
+    showStage(); renderSlide();
+    say('<p class="note okn">קראתם את דף הכללים ועברתם על כל השקפים. עכשיו אפשר לחפש.</p><p>לחצו על כל מקום בשקף שבו משהו לא בסדר. אפשר לדפדף בין השקפים ולפתוח את דף הכללים בכל רגע.</p>');
+  } else renderIntro();
 }
 
-/* ===== שלב 1 ===== */
+/* ===== חיפוש ===== */
 function zoneClick(z){
-  /* לפני תחילת החיפוש: לחיצה על השקף מסבירה מה חסר כדי להתחיל */
-  if (S.stage === 0){ snd('bad'); renderIntro(true); if (isMobile()) $('fb').scrollIntoView({block:'nearest'}); return; }
-  if (S.stage !== 1 || S.allOpen || S.reveal) return;
+  if (S.stage === 0){ snd('bad'); renderIntro(true); return; }
+  if (S.stage !== 1) return;
+  if (S.reveal){ say(revealHTML(), true); return; }
   if (S.q && !S.q.done){
     /* שאלה פתוחה: חוזרים לשקף שלה ומזכירים לענות קודם */
     S.q.nag = true;
@@ -581,7 +473,9 @@ function zoneClick(z){
   }
   if (z === 'ok'){ miss(); return; }
   if (S.found[z]){ say('<p>את התקלה הזו כבר מצאתם.</p>', true); return; }
-  S.found[z] = true; S.misses = 0;
+  if (count(S.done) === ORDER.length) return;
+  S.found[z] = true;
+  S.misses[S.slide] = 0;
   snd('ok');
   renderSlide(); updateBar();
   const opts = FAULTS[z].options.map((t, i) => ({t:t, c:i === 0, tried:false}));
@@ -593,177 +487,113 @@ function zoneClick(z){
   renderQ();
 }
 function miss(){
-  S.misses++;
   snd('bad');
-  const nf = ORDER.find(f => !S.found[f]);
-  if (!nf) return;
-  if (S.misses === 1){
-    say('<p>האזור הזה תקין. המשיכו לחפש.</p><p class="note"><b>רמז:</b> ' + FAULTS[nf].searchHint + '</p>', true);
+  const sf = faultOfSlide(S.slide);
+  if (S.found[sf]){
+    say('<p>האזור הזה תקין. את התקלה בשקף הזה כבר מצאתם, אז עברו לשקף אחר.</p>', true);
     return;
   }
-  goSlide(FAULTS[nf].slide - 1);
-  slideEl.querySelectorAll('.zone[data-z="' + nf + '"]').forEach(z => z.classList.add('blink'));
-  say('<p class="note warnn">הנה תקלה. לחצו עליה.</p>');
+  S.misses[S.slide] = (S.misses[S.slide] || 0) + 1;
+  if (S.misses[S.slide] === 1){
+    say('<p>האזור הזה תקין. המשיכו לחפש.</p><p class="note"><b>רמז:</b> השוו את השקף לדף הכללים ולמה שמשפחות עם ילדים צריכות.</p>', true);
+    return;
+  }
+  /* שתי לחיצות שגויות באותו שקף: מראים איפה התקלה */
+  slideEl.querySelectorAll('.zone[data-z="' + sf + '"]').forEach(z => z.classList.add('blink'));
+  say('<p class="note warnn">הנה התקלה בשקף הזה. לחצו על המקום שמהבהב, ובדקו מה הבעיה בו.</p>', true);
   if (isMobile()) slideEl.scrollIntoView({block:'nearest'});
 }
 function renderQ(){
-  const q = S.q;
+  const q = S.q, all = count(S.done) === ORDER.length;
   say('<p class="q-title">מה הבעיה כאן? <span class="q-tag">שקף ' + FAULTS[q.f].slide + '</span></p>' +
-    (q.nag && !q.done ? '<p class="note warnn">קודם ענו על השאלה על התקלה שסימנתם בשקף ' + FAULTS[q.f].slide + '.</p>' : '') +
+    (q.nag && !q.done ? '<p class="note warnn">קודם ענו על השאלה על המקום שסימנתם בשקף ' + FAULTS[q.f].slide + '.</p>' : '') +
     q.opts.map((o, i) => '<button class="opt' + (o.tried ? ' dim' : '') + (q.done && o.c ? ' right' : '') + '" type="button" data-act="opt" data-i="' + i + '"' +
       (o.tried || q.done ? ' disabled' : '') + '>' + o.t + '</button>').join('') +
     q.note +
     (!q.done ? '' :
-      S.allOpen ? '<button class="btn" type="button" data-act="cont">ממשיכים לשלב הבא</button>' :
-      canProceed() ? '<div class="btn-row">' + NEXT_BTN + '<button class="btn ghost" type="button" data-act="cont">אני רוצה למצוא עוד</button></div>' :
+      all ? '<button class="btn" type="button" data-act="end">לסיכום</button>' :
+      canFinish() ? '<div class="btn-row">' + FINISH_BTN + '<button class="btn ghost" type="button" data-act="cont">אני רוצה למצוא עוד</button></div>' :
       '<button class="btn" type="button" data-act="cont">ממשיכים לחפש</button>'), true);
 }
 function answer(i){
   const q = S.q;
   if (!q || q.done) return;
   const o = q.opts[i], F = FAULTS[q.f];
+  const line = 'נמצאה תקלה: ' + F.cat + ' - ' + F.explain;
   q.nag = false;
   if (o.c){
     snd('ok');
-    q.note = '<p class="note okn"><b>נכון.</b> ' + F.explain + '</p>';
-    openRow();
+    q.note = '<p class="note okn"><b>נכון.</b> ' + line + '</p>';
+    closeQ();
   } else {
     snd('bad');
     o.tried = true; q.errs++;
-    if (q.errs === 1) q.note = '<p class="note"><b>רמז:</b> ' + F.qHint + '</p>';
-    else { q.note = '<p class="note warnn"><b>התשובה:</b> ' + F.explain + '</p>'; openRow(); }
+    if (q.errs === 1) q.note = '<p class="note"><b>רמז:</b> ' + F.hint + '</p>';
+    else {
+      q.note = '<p class="note warnn"><b>התשובה: ' + F.options[0] + '.</b> ' + line + '</p>';
+      closeQ();
+    }
   }
   renderQ();
 }
-function openRow(){
+function closeQ(){
   S.q.done = true;
-  S.opened[S.q.f] = true;
-  S.allOpen = count(S.opened) === 7;
-  renderChecklist();
+  S.done[S.q.f] = true;
+  renderFound();
 }
 function contSearch(){
   S.q = null;
-  if (S.allOpen){ startMatch(); return; }
-  say('<p>לחצו על המקום המדויק בשקף שבו משהו לא בסדר.</p>');
+  say('<p>לחצו על כל מקום בשקף שבו משהו לא בסדר.</p>');
 }
 
 /* ===== חשיפת התקלות שלא נמצאו ===== */
-function goNext(){
-  if (!canProceed()) return;
+function finishSearch(){
+  if (!canFinish()) return;
   S.q = null;
-  const left = ORDER.filter(f => !S.opened[f]);
-  if (!left.length){ startMatch(); return; }
   S.reveal = true;
-  left.forEach(f => { S.revealed[f] = true; });
-  showStage(); renderSlide(); renderChecklist();
-  renderReveal();
+  ORDER.forEach(f => { if (!S.done[f]) S.revealed[f] = true; });
+  showStage(); renderSlide(); renderFound();
+  say(revealHTML(), true);
 }
-function renderReveal(){
-  say('<p class="q-title">התקלות שלא מצאתם</p>' +
+function revealHTML(){
+  return '<p class="q-title">התקלות שלא מצאתם</p>' +
     ORDER.filter(f => S.revealed[f]).map(f =>
-      '<button class="rev-item" type="button" data-act="rev" data-f="' + f + '"><b>שקף ' + FAULTS[f].slide + ':</b> ' + FAULTS[f].explain + '</button>').join('') +
-    '<button class="btn" type="button" data-act="tomatch">ממשיכים</button>', true);
+      '<button class="rev-item" type="button" data-act="rev" data-f="' + f + '"><b>שקף ' + FAULTS[f].slide + ', ' + FAULTS[f].cat + ':</b> ' + FAULTS[f].explain + '</button>').join('') +
+    '<button class="btn" type="button" data-act="end">לסיכום</button>';
 }
 function showRevealed(f){
-  S.shown[f] = true;
-  goSlide(FAULTS[f].slide - 1);
+  S.slide = FAULTS[f].slide - 1;
+  renderSlide();
   slideEl.querySelectorAll('.zone[data-z="' + f + '"]').forEach(z => z.classList.add('blink'));
   if (isMobile()) slideEl.scrollIntoView({block:'nearest'});
 }
 
-/* ===== שלב 2 ===== */
-const isSolved = f => S.revealed[f] && f !== 'F7';
-function startMatch(){
-  S.stage = 2; S.reveal = false;
-  ORDER.forEach(f => { if (isSolved(f)) S.matched[f] = true; });
-  showStage();
-  $('p2').textContent = PROMPT_TEXT;
-  renderMatch();
-  say('<p>בחרו תקלה מהרשימה, ואחר כך לחצו על השורה שהייתה חסרה בפרומפט של רובי.</p>' +
-    (ORDER.some(isSolved) ? '<p>התקלות שנחשפו מסומנות באפור, והן כבר מחוברות לשורה שלהן.</p>' : ''));
-}
-function renderMatch(){
-  $('faults').innerHTML = ORDER.map((f, i) =>
-    '<button class="fault' + (S.matched[f] ? ' matched' : '') + (isSolved(f) ? ' solved' : '') + (S.sel === f ? ' sel' : '') + '" type="button" data-f="' + f + '">' +
-    '<span class="chip">' + (i + 1) + '</span><span>' + FAULTS[f].short +
-    (isSolved(f) ? '<span class="why">' + FAULTS[f].mExplain + '</span>' : '') + '</span></button>').join('');
-  $('lines').innerHTML = LINES.map(l => {
-    const f = ORDER.find(x => S.matched[x] && FAULTS[x].line === l.id);
-    return '<button class="line' + (f ? ' used' : '') + (f && isSolved(f) ? ' solved' : '') + '" type="button" data-l="' + l.id + '">' +
-      (f ? '<span class="chip">' + (ORDER.indexOf(f) + 1) + '</span>' : '') +
-      '<b>' + l.name + '</b>' + l.ex + '</button>';
-  }).join('');
-  updateBar();
-  requestAnimationFrame(drawLinks);
-}
-function drawLinks(){
-  const svg = $('links'), box = $('s2');
-  if (box.hidden){ svg.innerHTML = ''; return; }
-  const b = box.getBoundingClientRect();
-  let out = '';
-  ORDER.forEach(f => {
-    if (!S.matched[f]) return;
-    const a = box.querySelector('.fault[data-f="' + f + '"]'), c = box.querySelector('.line[data-l="' + FAULTS[f].line + '"]');
-    if (!a || !c) return;
-    const ra = a.getBoundingClientRect(), rc = c.getBoundingClientRect();
-    if (ra.right > rc.left) return; /* בטור אחד אין קווים, רק מספר וצבע */
-    out += '<line' + (isSolved(f) ? ' class="solved"' : '') + ' x1="' + (ra.right - b.left) + '" y1="' + (ra.top + ra.height / 2 - b.top) +
-      '" x2="' + (rc.left - b.left) + '" y2="' + (rc.top + rc.height / 2 - b.top) + '"/>';
-  });
-  svg.innerHTML = out;
-}
-function pickFault(f){
-  if (isSolved(f)){ say('<p>את התקלה הזו לא מצאתם, ולכן היא כבר מחוברת לשורה שלה. בחרו תקלה שלא מסומנת באפור.</p>', true); return; }
-  if (S.matched[f]){ say('<p>את התקלה הזו כבר התאמתם. בחרו תקלה אחרת.</p>', true); return; }
-  S.sel = f;
-  renderMatch();
-  say('<p>עכשיו לחצו על השורה שהייתה חסרה בפרומפט של רובי.</p>');
-  if (isMobile()) $('lines').scrollIntoView({block:'nearest'});
-}
-function pickLine(id){
-  if (ORDER.some(f => S.matched[f] && FAULTS[f].line === id)){
-    if (count(S.matched) < 7) say('<p>השורה הזו כבר מחוברת לתקלה. בחרו שורה אחרת.</p>', true);
-    return;
-  }
-  if (!S.sel){ say('<p>קודם בחרו תקלה מהרשימה.</p>', true); return; }
-  const f = S.sel, F = FAULTS[f];
-  if (F.line === id){ doMatch(f, '<b>נכון.</b> ', 'okn'); snd('ok'); return; }
-  snd('bad');
-  S.mErr[f] = (S.mErr[f] || 0) + 1;
-  if (S.mErr[f] === 1){
-    S.sel = null;
-    renderMatch();
-    say('<p class="note"><b>רמז:</b> ' + F.mHint + '</p><p>בחרו שוב תקלה ונסו שורה אחרת.</p>', true);
-  } else doMatch(f, '<b>התשובה:</b> ', 'warnn');
-}
-function doMatch(f, prefix, cls){
-  S.matched[f] = true; S.sel = null;
-  renderMatch();
-  const line = LINES.find(l => l.id === FAULTS[f].line);
-  say('<p><b>' + FAULTS[f].short + '</b> ← <b>' + line.name + '</b></p>' +
-    '<p class="note ' + cls + '">' + prefix + FAULTS[f].mExplain + '</p>' +
-    (count(S.matched) === 7 ? '<button class="btn" type="button" data-act="end">למסך הסיום</button>' : ''), true);
-}
-
-/* ===== שלב 3 ===== */
+/* ===== מסך סיום ===== */
 function finish(){
-  S.stage = 3;
+  ORDER.forEach(f => { if (!S.done[f]) S.revealed[f] = true; });
+  S.stage = 3; S.reveal = false;
   showStage();
-  $('endCheck').innerHTML = ORDER.map(rowHTML).join('');
-  $('six').innerHTML = LINES.filter(l => l.id !== 'none').map(l => '<li>' + l.name + '</li>').join('');
+  $('groups').innerHTML = CATS.map(c =>
+    '<div class="grp"><h3>' + c + '</h3>' + ORDER.filter(f => FAULTS[f].cat === c).map(rowHTML).join('') + '</div>').join('');
   $('s3').scrollTop = 0;
   window.scrollTo(0, 0);
-  try { window.parent.postMessage({type:'polaris-complete', lesson:6, activity:'broken-deck'}, '*'); } catch (e) {}
+  try { window.parent.postMessage({type:'polaris-complete', lesson:'presentations', activity:'broken-deck'}, '*'); } catch (e) {}
 }
 
 /* ===== חלונית ===== */
+let lastFocus = null;
 function openModal(k){
+  lastFocus = document.activeElement;
   $('modalBody').innerHTML = MODALS[k];
   $('modal').hidden = false;
   $('modalClose').focus();
-  if (k === 'proc' && !S.procOpened){ S.procOpened = true; checkIntro(); }
+  if (k === 'rules' && !S.rulesOpened){ S.rulesOpened = true; checkIntro(); }
 }
-function closeModal(){ $('modal').hidden = true; }
+function closeModal(){
+  if ($('modal').hidden) return;
+  $('modal').hidden = true;
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
 
 /* ===== אירועים ===== */
 slideEl.addEventListener('click', e => {
@@ -785,41 +615,31 @@ $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeMo
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){ closeModal(); return; }
   /* עברית: חץ שמאלה מתקדם לשקף הבא, חץ ימינה חוזר לקודם */
-  if (S.stage > 1 || !$('modal').hidden) return;
+  if (S.stage === 3 || !$('modal').hidden) return;
   if (e.key === 'ArrowLeft'){ e.preventDefault(); goSlide(S.slide + 1); }
   else if (e.key === 'ArrowRight'){ e.preventDefault(); goSlide(S.slide - 1); }
 });
-function fbClick(e){
+$('fb').addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const a = b.dataset.act;
   if (a === 'opt') answer(+b.dataset.i);
   else if (a === 'cont') contSearch();
-  else if (a === 'next') goNext();
+  else if (a === 'finish') finishSearch();
   else if (a === 'rev') showRevealed(b.dataset.f);
-  else if (a === 'tomatch') startMatch();
   else if (a === 'end') finish();
-}
-$('fb').addEventListener('click', fbClick);
-$('fb2').addEventListener('click', fbClick);
-$('faults').addEventListener('click', e => { const b = e.target.closest('.fault'); if (b) pickFault(b.dataset.f); });
-$('lines').addEventListener('click', e => { const b = e.target.closest('.line'); if (b) pickLine(b.dataset.l); });
-$('lines').addEventListener('scroll', drawLinks);
-$('faults').addEventListener('scroll', drawLinks);
-window.addEventListener('resize', drawLinks);
+});
 $('mute').addEventListener('click', () => { muted = !muted; renderMute(); });
 $('restart').addEventListener('click', init);
 
 function init(){
   S = newState();
-  $('links').innerHTML = '';
   closeModal();
-  showStage();
   buildThumbs();
   renderSlide();
-  renderChecklist();
-  checkIntro();
+  renderFound();
   renderMute();
+  checkIntro();
 }
 init();
 </script>
